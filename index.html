@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code Alpha To-Do App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" role="application" aria-labelledby="app-title">
+      <section class="panel" aria-labelledby="app-title">
+        <header class="app-header">
+          <div class="title">
+            <div class="logo">📝</div>
+            <div>
+              <h1 id="app-title">Code Alpha To-do App</h1>
+              <p class="lead">
+                A minimal, modern task manager — neat, fast, and persistent.
+              </p>
+            </div>
+          </div>
+          <div class="controls" aria-hidden="false">
+            <button
+              class="icon-btn"
+              id="clear-completed"
+              title="Clear completed tasks"
+              aria-label="Clear completed tasks"
+            >
+              <!-- Trash icon -->
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 6h18"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10 11v6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M14 11v6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <form id="add-form" class="add-row" aria-label="Add task form">
+          <div class="input-wrap">
+            <input
+              id="new-task"
+              autocomplete="off"
+              placeholder="Add a new task and press Enter…"
+              aria-label="New task"
+            />
+          </div>
+          <button id="add-btn" type="submit" aria-label="Add task">Add</button>
+        </form>
+
+        <div
+          id="list"
+          class="list"
+          aria-live="polite"
+          aria-label="Task list"
+        ></div>
+      </section>
+
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="meta">
+          <div>
+            <strong id="count">0</strong>
+            <span style="color: var(--muted)">active</span>
+          </div>
+          <div style="color: var(--muted); font-size: 13px">
+            Total: <span id="total">0</span>
+          </div>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filters">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+          >
+            All
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="active"
+            role="tab"
+            aria-selected="false"
+          >
+            Active
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="completed"
+            role="tab"
+            aria-selected="false"
+          >
+            Completed
+          </button>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 8px 0; font-size: 13px">Tip</h3>
+          <p
+            class="lead"
+            style="font-size: 13px; margin: 0; color: var(--muted)"
+          >
+            Click the check box to toggle completion. Double-click a task to
+            edit it quickly, or use the edit icon.
+          </p>
+        </div>
+
+        <div style="margin-top: auto">
+          <button
+            id="export-btn"
+            class="filter-btn"
+            style="width: 100%; text-align: left"
+          >
+            Export tasks (console)
+          </button>
+        </div>
+      </aside>
+    </main>
+  </body>
+  <script src="script.js"></script>
+</html>
